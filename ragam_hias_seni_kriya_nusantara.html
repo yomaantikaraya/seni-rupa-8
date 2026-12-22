@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ragam Hias & Seni Kriya Nusantara - Seni Budaya Kelas 8</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terakota: {
+                            DEFAULT: '#9E4B32',
+                            light: '#C4684B',
+                            dark: '#7A3621'
+                        },
+                        krem: {
+                            DEFAULT: '#F9F3E9',
+                            dark: '#EFE4D2',
+                            light: '#FCF9F4'
+                        },
+                        emas: {
+                            DEFAULT: '#C99B3B',
+                            light: '#E6C275',
+                            dark: '#9C7321'
+                        },
+                        sage: {
+                            DEFAULT: '#4F6D59',
+                            light: '#708F7A',
+                            dark: '#354C3C'
+                        },
+                        cokelat: {
+                            DEFAULT: '#3B2820',
+                            muted: '#6B5247'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Desain nuansa kertas budaya Nusantara */
+        body {
+            background-color: #F9F3E9;
+            background-image: radial-gradient(#E3D5BE 0.8px, transparent 0.8px);
+            background-size: 20px 20px;
+            color: #3B2820;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFE4D2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9E4B32;
+            border-radius: 999px;
+        }
+
+        /* Animasi perpindahan menu */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Touch canvas agar tidak ikut scroll saat menggambar di PID */
+        #drawingCanvas {
+            touch-action: none;
+            cursor: crosshair;
+            background-color: #FFFFFF;
+            box-shadow: inset 0 2px 8px rgba(59, 40, 32, 0.08);
+        }
+
+        /* Active tab style */
+        .nav-btn.active {
+            background-color: #9E4B32;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(158, 75, 50, 0.25);
+        }
+        .nav-btn:not(.active):hover {
+            background-color: #EFE4D2;
+            color: #9E4B32;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- HEADER BERSIH (Tanpa logo/ikon di pojok kiri atas sesuai instruksi) -->
+    <header class="sticky top-0 z-40 bg-krem-light/95 backdrop-blur-md border-b border-emas/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Judul Teks Bersih Tanpa Ikon di Kiri -->
+                <div class="flex flex-col justify-center min-w-0">
+                    <h1 class="font-serif text-lg sm:text-2xl font-bold text-terakota leading-tight truncate">
+                        Ragam Hias &amp; Seni Kriya Nusantara
+                    </h1>
+                    <p class="text-xs sm:text-sm text-cokelat-muted font-medium truncate">
+                        Seni Budaya (Seni Rupa) • SMP Kelas 8 Semester 2
+                    </p>
+                </div>
+
+                <!-- Tombol Kanan Atas: Pengaturan Sheet & Audio Gamelan -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="btnOpenSheetModal" type="button"
+                        class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-sage text-white hover:bg-sage-dark transition text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5"
+                        title="Pengaturan Google Sheet untuk Guru">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">Google Sheet</span>
+                    </button>
+
+                    <button id="btnToggleAudio" type="button"
+                        class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emas/20 border border-emas text-cokelat hover:bg-emas/30 transition text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+                        title="Nyalakan/Matikan Suara Gamelan">
+                        <span id="audioIcon">🔊</span>
+                        <span id="audioLabel" class="hidden sm:inline">Suara: ON</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGASI MENU UTAMA (Ramah Sentuhan PID / Scrollable di Mobile) -->
+            <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="Menu Utama">
+                <button data-tab="beranda" class="nav-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    1. Beranda &amp; TP
+                </button>
+                <button data-tab="ragam-hias" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    2. Ragam Hias
+                </button>
+                <button data-tab="seni-modern" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    3. Seni Modern &amp; Tokoh
+                </button>
+                <button data-tab="tahapan" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    4. Tahapan Karya
+                </button>
+                <button data-tab="kanvas" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    5. Kanvas Digital
+                </button>
+                <button data-tab="apresiasi" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    6. Apresiasi &amp; Refleksi
+                </button>
+                <button data-tab="kuis" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-krem-dark text-cokelat">
+                    7. Kuis Individu
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- MENU 1: BERANDA & PETA TUJUAN PEMBELAJARAN (TP 1 - 11)    -->
+        <!-- ========================================================= -->
+        <section id="tab-beranda" class="tab-content fade-in space-y-6">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-terakota via-terakota-dark to-cokelat text-krem-light p-6 sm:p-10 shadow-xl">
+                <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+                    <!-- Ornamen Kawung SVG Dekoratif -->
+                    <svg width="260" height="260" viewBox="0 0 120 120" fill="none">
+                        <circle cx="30" cy="30" r="24" stroke="#E6C275" stroke-width="4"/>
+                        <circle cx="90" cy="30" r="24" stroke="#E6C275" stroke-width="4"/>
+                        <circle cx="30" cy="90" r="24" stroke="#E6C275" stroke-width="4"/>
+                        <circle cx="90" cy="90" r="24" stroke="#E6C275" stroke-width="4"/>
+                        <circle cx="60" cy="60" r="10" fill="#E6C275"/>
+                    </svg>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emas/30 border border-emas-light/50 text-emas-light text-xs sm:text-sm font-semibold tracking-wide">
+                        Selamat Datang, Siswa Hebat Kelas 8!
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-snug">
+                        Jelajahi Keindahan Ragam Hias &amp; Seni Kriya Nusantara
+                    </h2>
+                    <p class="text-krem/90 text-sm sm:text-base leading-relaxed">
+                        Media interaktif ini dirancang khusus untuk kegiatan <strong>diskusi kelompok</strong> di laptop maupun <strong>Papan Interaktif Digital (PID)</strong>, latihan menggambar motif di <strong>Kanvas Digital</strong>, hingga <strong>Kuis Individu</strong> yang hasilnya langsung terhubung ke guru.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('ragam-hias')" class="px-5 py-3 rounded-2xl bg-emas text-cokelat font-bold text-sm sm:text-base hover:bg-emas-light transition shadow-md">
+                            Mulai Belajar Materi &rarr;
+                        </button>
+                        <button onclick="switchTab('kanvas')" class="px-5 py-3 rounded-2xl bg-white/15 border border-white/30 text-white font-bold text-sm sm:text-base hover:bg-white/25 transition">
+                            Buka Kanvas Digital
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panduan Singkat -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-krem-light border border-emas/30 rounded-2xl p-5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-terakota/15 text-terakota flex items-center justify-center font-bold text-lg mb-3">1</div>
+                    <h3 class="font-bold text-lg text-cokelat mb-1">Diskusi Kelompok</h3>
+                    <p class="text-sm text-cokelat-muted">Buka menu 2, 3, dan 4 bersama kelompokmu. Amati contoh visual SVG, jawab pertanyaan pemantik, dan bandingkan karya seniman Indonesia.</p>
+                </div>
+                <div class="bg-krem-light border border-emas/30 rounded-2xl p-5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-sage/15 text-sage flex items-center justify-center font-bold text-lg mb-3">2</div>
+                    <h3 class="font-bold text-lg text-cokelat mb-1">Praktik &amp; Apresiasi</h3>
+                    <p class="text-sm text-cokelat-muted">Gunakan <strong>Kanvas Digital</strong> untuk membuat sketsa motif simetris, lalu kirimkan hasil diskusi apresiasi kelompokmu pada menu 6.</p>
+                </div>
+                <div class="bg-krem-light border border-emas/30 rounded-2xl p-5 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emas/20 text-emas-dark flex items-center justify-center font-bold text-lg mb-3">3</div>
+                    <h3 class="font-bold text-lg text-cokelat mb-1">Kuis Individu</h3>
+                    <p class="text-sm text-cokelat-muted">Kerjakan 10 soal kuis secara mandiri dengan mengisi Nama, No. Presensi (1–32), dan Kelas (8A–8E). Skor otomatis tercatat untuk guru.</p>
+                </div>
+            </div>
+
+            <!-- Peta 11 Tujuan Pembelajaran (Klik untuk navigasi cepat) -->
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-terakota">Peta 11 Tujuan Pembelajaran</h3>
+                        <p class="text-sm text-cokelat-muted">Ketuk salah satu tujuan di bawah ini untuk langsung menuju menu materinya.</p>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sage/15 text-sage self-start">Semester 2 • Seni Rupa</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="tpListContainer">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 2: RAGAM HIAS NUSANTARA (TP 1, 2, 3, 4)              -->
+        <!-- ========================================================= -->
+        <section id="tab-ragam-hias" class="tab-content hidden fade-in space-y-6">
+            <!-- Sejarah Singkat (TP 1 & TP 2) -->
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">TP 1 &amp; TP 2</span>
+                    <span class="px-3 py-1 rounded-full bg-sage/15 text-sage text-xs font-bold">Sejarah &amp; Budaya</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat">Mengenal Ragam Hias Tradisional Nusantara</h2>
+                <p class="text-sm sm:text-base text-cokelat-muted leading-relaxed">
+                    <strong>Ragam hias</strong> (disebut juga ornamen) adalah pola hiasan yang dibuat untuk memperindah suatu benda, bangunan, atau kain. Sejak zaman dahulu, nenek moyang bangsa Indonesia sudah membuat ragam hias yang terinspirasi dari alam sekitar—seperti daun, bunga, hewan, hingga bentuk geometris yang teratur.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-krem rounded-2xl p-4 border border-emas/30">
+                        <h4 class="font-bold text-terakota mb-1">📜 Jejak Sejarah Nusantara</h4>
+                        <p class="text-sm text-cokelat-muted">Awalnya motif hias digambar di dinding gua dan peralatan batu. Kemudian berkembang pesat pada masa kerajaan Hindu-Buddha (ukiran candi), masa Islam (kaligrafi &amp; motif tumbuhan), hingga kerajinan batik dan tenun di berbagai daerah.</p>
+                    </div>
+                    <div class="bg-krem rounded-2xl p-4 border border-emas/30">
+                        <h4 class="font-bold text-sage mb-1">🇮🇩 Identitas Budaya Bangsa</h4>
+                        <p class="text-sm text-cokelat-muted">Setiap daerah punya ciri khas! Misalnya batik Parang dari Yogyakarta/Solo, ukiran Jepara dari Jawa Tengah, motif Toraja dari Sulawesi Selatan, dan motif Asmat dari Papua. Semua itu menunjukkan betapa kayanya budaya Indonesia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Interaktif 4 Motif Ragam Hias (TP 3) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">TP 3</span>
+                        <h3 class="font-serif text-2xl font-bold text-cokelat mt-1">4 Jenis Motif Ragam Hias Nusantara</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cokelat-muted">Ketuk kartu untuk melihat penjelasan dan pertanyaan diskusi kelompok.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Flora -->
+                    <div class="bg-krem-light border-2 border-transparent hover:border-sage rounded-3xl p-5 shadow-sm transition flex flex-col">
+                        <div class="h-36 rounded-2xl bg-sage/10 flex items-center justify-center mb-4 border border-sage/20">
+                            <svg class="w-24 h-24 text-sage" viewBox="0 0 100 100" fill="none">
+                                <path d="M50 85V40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M50 65C30 65 25 45 50 45" fill="#708F7A" opacity="0.7" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M50 58C70 58 75 38 50 38" fill="#708F7A" opacity="0.7" stroke="currentColor" stroke-width="2.5"/>
+                                <circle cx="50" cy="30" r="14" fill="#C99B3B" opacity="0.85" stroke="#9E4B32" stroke-width="2.5"/>
+                                <circle cx="50" cy="30" r="5" fill="#9E4B32"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-sage mb-1">1. Motif Flora</h4>
+                        <p class="text-xs sm:text-sm text-cokelat-muted mb-3">Mengambil bentuk tumbuhan seperti bunga, daun, sulur, dan akar.</p>
+                        <div class="mt-auto p-3 rounded-xl bg-krem text-xs text-cokelat">
+                            <strong>Diskusi:</strong> Tumbuhan apa di sekitar sekolahmu yang menarik dijadikan motif batik?
+                        </div>
+                    </div>
+
+                    <!-- Fauna -->
+                    <div class="bg-krem-light border-2 border-transparent hover:border-terakota rounded-3xl p-5 shadow-sm transition flex flex-col">
+                        <div class="h-36 rounded-2xl bg-terakota/10 flex items-center justify-center mb-4 border border-terakota/20">
+                            <svg class="w-24 h-24 text-terakota" viewBox="0 0 100 100" fill="none">
+                                <path d="M25 65C35 45 55 40 72 48C68 62 55 72 38 70Z" fill="#C4684B" opacity="0.8" stroke="currentColor" stroke-width="2.5"/>
+                                <circle cx="63" cy="52" r="2.5" fill="#3B2820"/>
+                                <path d="M72 48L82 44L75 54" fill="#C99B3B" stroke="currentColor" stroke-width="2"/>
+                                <path d="M32 62C20 55 18 42 28 36C32 45 36 52 38 58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M48 48C42 30 58 22 62 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-terakota mb-1">2. Motif Fauna</h4>
+                        <p class="text-xs sm:text-sm text-cokelat-muted mb-3">Terinspirasi dari hewan seperti burung cenderawasih, kupu-kupu, ikan, atau gajah.</p>
+                        <div class="mt-auto p-3 rounded-xl bg-krem text-xs text-cokelat">
+                            <strong>Diskusi:</strong> Mengapa burung dan ikan sering digambar dengan gaya yang disederhanakan?
+                        </div>
+                    </div>
+
+                    <!-- Geometris -->
+                    <div class="bg-krem-light border-2 border-transparent hover:border-emas rounded-3xl p-5 shadow-sm transition flex flex-col">
+                        <div class="h-36 rounded-2xl bg-emas/15 flex items-center justify-center mb-4 border border-emas/30">
+                            <svg class="w-24 h-24 text-emas-dark" viewBox="0 0 100 100" fill="none">
+                                <rect x="20" y="20" width="60" height="60" stroke="currentColor" stroke-width="3"/>
+                                <polygon points="50,15 85,50 50,85 15,50" fill="#E6C275" opacity="0.6" stroke="#9E4B32" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="3" fill="#F9F3E9"/>
+                                <circle cx="50" cy="50" r="5" fill="#9E4B32"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-emas-dark mb-1">3. Motif Geometris</h4>
+                        <p class="text-xs sm:text-sm text-cokelat-muted mb-3">Berupa garis, lingkaran, segitiga, kotak, atau pola berulang yang rapi (contoh: Kawung, Parang).</p>
+                        <div class="mt-auto p-3 rounded-xl bg-krem text-xs text-cokelat">
+                            <strong>Diskusi:</strong> Di mana kamu sering melihat pola geometris di rumah atau sekolah?
+                        </div>
+                    </div>
+
+                    <!-- Figuratif -->
+                    <div class="bg-krem-light border-2 border-transparent hover:border-cokelat rounded-3xl p-5 shadow-sm transition flex flex-col">
+                        <div class="h-36 rounded-2xl bg-cokelat/10 flex items-center justify-center mb-4 border border-cokelat/20">
+                            <svg class="w-24 h-24 text-cokelat" viewBox="0 0 100 100" fill="none">
+                                <circle cx="50" cy="28" r="10" fill="#C99B3B" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M35 45L65 45L72 78L28 78Z" fill="#9E4B32" opacity="0.85" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M35 48L20 62" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M65 48L80 62" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M40 20C45 12 55 12 60 20" stroke="#C99B3B" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-cokelat mb-1">4. Motif Figuratif</h4>
+                        <p class="text-xs sm:text-sm text-cokelat-muted mb-3">Menggambarkan bentuk manusia atau tokoh pewayangan/tari dengan gaya artistik.</p>
+                        <div class="mt-auto p-3 rounded-xl bg-krem text-xs text-cokelat">
+                            <strong>Diskusi:</strong> Apa pesan yang ingin disampaikan lewat motif topeng atau wayang?
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Penerapan pada Media Seni Kriya -->
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 shadow-sm space-y-4">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-terakota">Penerapan Ragam Hias pada Media Seni Kriya</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="p-4 rounded-2xl bg-krem border border-emas/30">
+                        <div class="text-2xl mb-1">🪵</div>
+                        <h4 class="font-bold text-cokelat">Kriya Kayu (Ukiran)</h4>
+                        <p class="text-xs text-cokelat-muted mt-1">Pintu rumah adat, kursi ukir Jepara, topeng kayu, hingga tempat tisu hias.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-krem border border-emas/30">
+                        <div class="text-2xl mb-1">🧵</div>
+                        <h4 class="font-bold text-cokelat">Kriya Tekstil (Batik/Tenun)</h4>
+                        <p class="text-xs text-cokelat-muted mt-1">Kain batik tulis, tenun ikat, songket, taplak meja, dan tas kain etnik.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-krem border border-emas/30">
+                        <div class="text-2xl mb-1">🏺</div>
+                        <h4 class="font-bold text-cokelat">Kriya Keramik (Tanah Liat)</h4>
+                        <p class="text-xs text-cokelat-muted mt-1">Vas bunga, guci hias, celengan, dan gerabah dengan motif gores atau lukis.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-krem border border-emas/30">
+                        <div class="text-2xl mb-1">🧺</div>
+                        <h4 class="font-bold text-cokelat">Kriya Anyaman</h4>
+                        <p class="text-xs text-cokelat-muted mt-1">Keranjang bambu, tikar pandan, dan kipas anyam dengan pola geometris alami.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apresiasi Warisan Budaya (TP 4) -->
+            <div class="bg-sage text-white rounded-3xl p-6 sm:p-8 shadow-md">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">TP 4 • Bangga Budaya Indonesia</span>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold mb-2">Mengapa Kita Harus Melestarikan Ragam Hias?</h3>
+                <p class="text-sm sm:text-base text-white/90 leading-relaxed mb-4">
+                    Ragam hias adalah warisan berharga dari para pendahulu kita. Dengan mengenal, menghargai, dan memakainya dalam kehidupan sehari-hari—seperti memakai batik ke sekolah atau menggambar motif daerah di buku—kita ikut menjaga agar budaya Indonesia tidak hilang ditelan waktu.
+                </p>
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/20 text-sm">
+                    <strong>Pertanyaan Refleksi Kelompok:</strong> Bagaimana cara kalian sebagai pelajar SMP mempromosikan ragam hias Nusantara agar disukai teman-teman seusiamu?
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 3: SENI RUPA MODERN & TOKOH (TP 5, 6, 8, 9)          -->
+        <!-- ========================================================= -->
+        <section id="tab-seni-modern" class="tab-content hidden fade-in space-y-6">
+            <!-- Sejarah Seni Rupa Modern (TP 5) -->
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 sm:p-8 shadow-sm space-y-3">
+                <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">TP 5 • Sejarah Singkat</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat">Perkembangan Seni Rupa Modern Indonesia</h2>
+                <p class="text-sm sm:text-base text-cokelat-muted leading-relaxed">
+                    Seni rupa Indonesia modern mulai berkembang pada abad ke-19 ketika para pelukis Indonesia mulai mengenal teknik melukis cat minyak, kanvas, dan perspektif dari Eropa, lalu memadukannya dengan rasa, tema perjuangan, dan kehidupan rakyat Indonesia sendiri.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2 text-xs sm:text-sm font-semibold">
+                    <span class="px-3 py-1.5 rounded-xl bg-krem border border-emas/30">Perintisan (Raden Saleh)</span>
+                    <span class="text-emas-dark self-center">&rarr;</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-krem border border-emas/30">Pemandangan Indah (Mooi Indie)</span>
+                    <span class="text-emas-dark self-center">&rarr;</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-krem border border-emas/30">Perjuangan &amp; Ekspresi (S. Sudjojono, Affandi)</span>
+                </div>
+            </div>
+
+            <!-- Profil 4 Tokoh (TP 6 & TP 9) -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-sage text-white text-xs font-bold">TP 6 &amp; TP 9</span>
+                    <h3 class="font-serif text-2xl font-bold text-cokelat">Tokoh-Tokoh Seni Rupa Indonesia</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="artistCardsContainer">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Fitur Interaktif Bandingkan 2 Karya Seniman (TP 8 & TP 9) -->
+            <div class="bg-krem-light border-2 border-emas/50 rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">TP 8 • Diskusi Kelompok</span>
+                        <h3 class="font-serif text-2xl font-bold text-cokelat mt-1">Bandingkan 2 Karya Seniman Indonesia</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cokelat-muted">Pilih dua seniman untuk melihat perbandingan gaya karyanya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cokelat-muted mb-1 uppercase">Pilih Seniman A</label>
+                        <select id="compareSelectA" class="w-full p-3 rounded-xl border border-emas/50 bg-white font-semibold text-cokelat focus:ring-2 focus:ring-terakota outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-cokelat-muted mb-1 uppercase">Pilih Seniman B</label>
+                        <select id="compareSelectB" class="w-full p-3 rounded-xl border border-emas/50 bg-white font-semibold text-cokelat focus:ring-2 focus:ring-terakota outline-none"></select>
+                    </div>
+                </div>
+
+                <div id="compareResultContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <!-- Hasil perbandingan dinamis -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 4: TAHAPAN PENCIPTAAN KARYA (TP 7)                   -->
+        <!-- ========================================================= -->
+        <section id="tab-tahapan" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">TP 7 • Proses Kreatif</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat mt-2 mb-2">6 Tahapan Penciptaan Karya Seni Rupa</h2>
+                <p class="text-sm sm:text-base text-cokelat-muted mb-6">
+                    Membuat karya seni kriya atau gambar ragam hias yang bagus membutuhkan langkah yang teratur. Ketuk setiap tahap di bawah ini untuk melihat tips praktis bagi kelompokmu!
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6" id="stagesButtonsContainer">
+                    <!-- Tombol tahap 1-6 diisi lewat JS -->
+                </div>
+
+                <div id="stageDetailCard" class="rounded-3xl bg-gradient-to-br from-krem to-white border-2 border-emas/40 p-6 shadow-sm">
+                    <!-- Detail tahap aktif -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 5: KANVAS DIGITAL INTERAKTIF                         -->
+        <!-- ========================================================= -->
+        <section id="tab-kanvas" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif text-2xl font-bold text-terakota">Kanvas Digital Ragam Hias</h2>
+                        <p class="text-xs sm:text-sm text-cokelat-muted">Gunakan jari (pada PID/HP) atau mouse untuk menggambar sketsa motif. Aktifkan <strong>Mode Simetri</strong> agar motifmu otomatis rapi!</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btnClearCanvas" type="button" class="px-4 py-2 rounded-xl bg-red-100 text-red-700 font-bold text-xs sm:text-sm hover:bg-red-200 transition">
+                            🗑️ Bersihkan
+                        </button>
+                        <button id="btnDownloadCanvas" type="button" class="px-4 py-2 rounded-xl bg-sage text-white font-bold text-xs sm:text-sm hover:bg-sage-dark transition shadow-sm">
+                            💾 Unduh PNG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toolbar Kanvas -->
+                <div class="flex flex-wrap items-center gap-4 p-3 rounded-2xl bg-krem border border-emas/30">
+                    <!-- Palet Warna Nusantara -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-bold text-cokelat mr-1">Warna:</span>
+                        <button type="button" class="color-swatch w-7 h-7 rounded-full border-2 border-white shadow ring-2 ring-terakota" style="background:#9E4B32" data-color="#9E4B32" title="Terakota"></button>
+                        <button type="button" class="color-swatch w-7 h-7 rounded-full border-2 border-white shadow" style="background:#3B2820" data-color="#3B2820" title="Cokelat Tua"></button>
+                        <button type="button" class="color-swatch w-7 h-7 rounded-full border-2 border-white shadow" style="background:#C99B3B" data-color="#C99B3B" title="Emas Nusantara"></button>
+                        <button type="button" class="color-swatch w-7 h-7 rounded-full border-2 border-white shadow" style="background:#4F6D59" data-color="#4F6D59" title="Hijau Sage"></button>
+                        <button type="button" class="color-swatch w-7 h-7 rounded-full border-2 border-white shadow" style="background:#1D4E89" data-color="#1D4E89" title="Biru Indigo"></button>
+                        <input type="color" id="customColorPicker" value="#9E4B32" class="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent" title="Pilih Warna Bebas">
+                    </div>
+
+                    <div class="h-6 w-px bg-emas/40 hidden sm:block"></div>
+
+                    <!-- Ukuran Kuas & Penghapus -->
+                    <div class="flex items-center gap-2">
+                        <label for="brushSize" class="text-xs font-bold text-cokelat">Ukuran:</label>
+                        <input type="range" id="brushSize" min="2" max="28" value="6" class="w-24 accent-terakota">
+                        <span id="brushSizeVal" class="text-xs font-bold text-terakota w-5">6</span>
+                        <button id="btnEraser" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-emas/40 text-xs font-bold text-cokelat hover:bg-krem-dark transition">
+                            🧹 Penghapus
+                        </button>
+                    </div>
+
+                    <div class="h-6 w-px bg-emas/40 hidden sm:block"></div>
+
+                    <!-- Mode Simetri -->
+                    <div class="flex items-center gap-2">
+                        <label for="symmetryMode" class="text-xs font-bold text-cokelat">Simetri:</label>
+                        <select id="symmetryMode" class="px-2.5 py-1.5 rounded-lg bg-white border border-emas/40 text-xs font-bold text-cokelat outline-none">
+                            <option value="none">Normal (Bebas)</option>
+                            <option value="vertical">Cermin Kiri-Kanan</option>
+                            <option value="horizontal">Cermin Atas-Bawah</option>
+                            <option value="quad" selected>4 Sisi (Mandala/Batik)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Area Kanvas -->
+                <div class="w-full rounded-2xl overflow-hidden border-2 border-emas/40 bg-white relative">
+                    <canvas id="drawingCanvas" class="w-full block" style="height: 440px;"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 6: APRESIASI OBJEKTIF & REFLEKSI KARYA (TP 10 & 11)  -->
+        <!-- ========================================================= -->
+        <section id="tab-apresiasi" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-sage text-white text-xs font-bold">TP 10 &amp; TP 11 • Terhubung Google Sheet</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat mt-2">Apresiasi Objektif &amp; Refleksi Karya</h2>
+                    <p class="text-sm text-cokelat-muted mt-1">Isi formulir ini bersama kelompokmu untuk menilai karya secara jujur, sopan, dan membangun, lalu tuliskan refleksi kelompokmu.</p>
+                </div>
+
+                <form id="apresiasiForm" class="space-y-5">
+                    <!-- Identitas Kelompok (WAJIB) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-krem border border-emas/30">
+                        <div>
+                            <label class="block text-xs font-bold text-cokelat mb-1">Nama Kelompok <span class="text-red-600">*</span></label>
+                            <input type="text" id="aprKelompok" required placeholder="Contoh: Kelompok Kawung"
+                                class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-terakota">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-cokelat mb-1">Kelas <span class="text-red-600">*</span></label>
+                            <select id="aprKelas" required class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm font-semibold outline-none focus:ring-2 focus:ring-terakota">
+                                <option value="">-- Pilih Kelas --</option>
+                                <option value="8A">8A</option>
+                                <option value="8B">8B</option>
+                                <option value="8C">8C</option>
+                                <option value="8D">8D</option>
+                                <option value="8E">8E</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-cokelat mb-1">Judul / Pemilik Karya <span class="text-red-600">*</span></label>
+                            <input type="text" id="aprJudulKarya" required placeholder="Contoh: Batik Flora Kelompok 2"
+                                class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-terakota">
+                        </div>
+                    </div>
+
+                    <!-- Skor Penilaian Objektif (1-4) -->
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-base text-terakota">Penilaian Objektif (Skala 1–4)</h3>
+                        <p class="text-xs text-cokelat-muted">1 = Perlu Bimbingan, 2 = Cukup, 3 = Baik, 4 = Sangat Baik</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-white border border-emas/30 flex items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-cokelat">Kreativitas Motif</span>
+                                <select id="skorKreativitas" class="p-2 rounded-lg bg-krem border border-emas/40 font-bold text-terakota">
+                                    <option value="4">4 (Sangat Baik)</option>
+                                    <option value="3" selected>3 (Baik)</option>
+                                    <option value="2">2 (Cukup)</option>
+                                    <option value="1">1 (Perlu Latihan)</option>
+                                </select>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-emas/30 flex items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-cokelat">Kerapian &amp; Teknik</span>
+                                <select id="skorKerapian" class="p-2 rounded-lg bg-krem border border-emas/40 font-bold text-terakota">
+                                    <option value="4">4 (Sangat Baik)</option>
+                                    <option value="3" selected>3 (Baik)</option>
+                                    <option value="2">2 (Cukup)</option>
+                                    <option value="1">1 (Perlu Latihan)</option>
+                                </select>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-emas/30 flex items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-cokelat">Kesesuaian Media</span>
+                                <select id="skorMedia" class="p-2 rounded-lg bg-krem border border-emas/40 font-bold text-terakota">
+                                    <option value="4">4 (Sangat Baik)</option>
+                                    <option value="3" selected>3 (Baik)</option>
+                                    <option value="2">2 (Cukup)</option>
+                                    <option value="1">1 (Perlu Latihan)</option>
+                                </select>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-emas/30 flex items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-cokelat">Makna / Pesan Karya</span>
+                                <select id="skorMakna" class="p-2 rounded-lg bg-krem border border-emas/40 font-bold text-terakota">
+                                    <option value="4">4 (Sangat Baik)</option>
+                                    <option value="3" selected>3 (Baik)</option>
+                                    <option value="2">2 (Cukup)</option>
+                                    <option value="1">1 (Perlu Latihan)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Komentar & Refleksi -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-cokelat mb-1">Komentar Apresiasi Positif &amp; Saran (TP 10) <span class="text-red-600">*</span></label>
+                            <textarea id="aprKomentar" rows="3" required placeholder="Tuliskan bagian yang paling kalian sukai dan satu saran yang membangun..."
+                                class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm outline-none focus:ring-2 focus:ring-terakota"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-cokelat mb-1">Refleksi Kelompok (TP 11) <span class="text-red-600">*</span></label>
+                            <textarea id="aprRefleksi" rows="3" required placeholder="Apa hal baru yang kelompokmu pelajari hari ini dan apa yang ingin diperbaiki pada karya berikutnya?"
+                                class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm outline-none focus:ring-2 focus:ring-terakota"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="submit" id="btnSubmitApresiasi" class="px-6 py-3 rounded-2xl bg-terakota text-white font-bold text-sm sm:text-base hover:bg-terakota-dark transition shadow-md">
+                            🚀 Kirim Apresiasi &amp; Refleksi
+                        </button>
+                        <div id="apresiasiStatus" class="text-sm font-semibold"></div>
+                    </div>
+                </form>
+
+                <!-- Riwayat Lokal di Layar -->
+                <div class="pt-4 border-t border-emas/30">
+                    <h4 class="font-bold text-sm text-cokelat-muted mb-3">Catatan Tersimpan di Perangkat Ini:</h4>
+                    <div id="apresiasiHistory" class="space-y-2 text-sm text-cokelat-muted">
+                        <p class="italic">Belum ada catatan apresiasi yang dikirim.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 7: KUIS INDIVIDU (TERHUBUNG GOOGLE SHEET)            -->
+        <!-- ========================================================= -->
+        <section id="tab-kuis" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-krem-light border border-emas/40 rounded-3xl p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
+                <!-- Langkah 1: Form Identitas Siswa -->
+                <div id="quizIntroScreen" class="space-y-6">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-terakota text-white text-xs font-bold">Evaluasi Mandiri • Terhubung Google Sheet</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat mt-2">Kuis Individu Seni Rupa Kelas 8</h2>
+                        <p class="text-sm text-cokelat-muted mt-1">Sebelum mengerjakan 10 soal pilihan ganda, silakan lengkapi identitasmu dengan benar.</p>
+                    </div>
+
+                    <div class="space-y-4 p-5 rounded-2xl bg-krem border border-emas/30">
+                        <div>
+                            <label class="block text-sm font-bold text-cokelat mb-1">Nama Lengkap <span class="text-red-600">*</span></label>
+                            <input type="text" id="quizNama" placeholder="Ketik nama lengkapmu..."
+                                class="w-full p-3.5 rounded-xl border border-emas/50 bg-white font-medium outline-none focus:ring-2 focus:ring-terakota">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-cokelat mb-1">Nomor Presensi (1–32) <span class="text-red-600">*</span></label>
+                                <select id="quizPresensi" class="w-full p-3.5 rounded-xl border border-emas/50 bg-white font-semibold outline-none focus:ring-2 focus:ring-terakota">
+                                    <option value="">-- Pilih No. Presensi --</option>
+                                    <!-- 1-32 diisi JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-cokelat mb-1">Kelas <span class="text-red-600">*</span></label>
+                                <select id="quizKelas" class="w-full p-3.5 rounded-xl border border-emas/50 bg-white font-semibold outline-none focus:ring-2 focus:ring-terakota">
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="8A">8A</option>
+                                    <option value="8B">8B</option>
+                                    <option value="8C">8C</option>
+                                    <option value="8D">8D</option>
+                                    <option value="8E">8E</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quizIntroError" class="hidden text-sm font-bold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></div>
+
+                    <button id="btnStartQuiz" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-terakota text-white font-bold text-base hover:bg-terakota-dark transition shadow-lg">
+                        Mulai Kerjakan Kuis &rarr;
+                    </button>
+                </div>
+
+                <!-- Langkah 2: Layar Soal -->
+                <div id="quizPlayScreen" class="hidden space-y-6">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-emas/30">
+                        <span id="quizProgressText" class="text-sm font-bold text-terakota">Soal 1 dari 10</span>
+                        <span id="quizStudentBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-sage/15 text-sage"></span>
+                    </div>
+                    <div class="w-full bg-krem-dark rounded-full h-2.5 overflow-hidden">
+                        <div id="quizProgressBar" class="bg-terakota h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-cokelat leading-relaxed"></h3>
+
+                    <div id="quizOptionsContainer" class="space-y-3"></div>
+
+                    <div class="flex justify-between pt-3">
+                        <button id="btnPrevQuestion" type="button" class="px-5 py-3 rounded-xl bg-krem-dark text-cokelat font-bold text-sm hover:bg-emas/30 transition">
+                            &larr; Sebelumnya
+                        </button>
+                        <button id="btnNextQuestion" type="button" class="px-6 py-3 rounded-xl bg-sage text-white font-bold text-sm hover:bg-sage-dark transition shadow-sm">
+                            Selanjutnya &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Langkah 3: Hasil Kuis -->
+                <div id="quizResultScreen" class="hidden text-center space-y-5 py-4">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emas/20 border-4 border-emas text-terakota text-3xl font-extrabold" id="quizScoreCircle">
+                        0
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cokelat">Kuis Selesai!</h3>
+                        <p id="quizResultSummary" class="text-sm sm:text-base text-cokelat-muted mt-1"></p>
+                    </div>
+                    <div id="quizSheetStatus" class="p-4 rounded-2xl text-sm font-semibold max-w-md mx-auto"></div>
+                    <button id="btnRetryQuiz" type="button" class="px-6 py-3 rounded-2xl bg-terakota text-white font-bold text-sm hover:bg-terakota-dark transition shadow-md">
+                        🔄 Kerjakan Ulang Kuis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER TETAP -->
+    <footer class="mt-auto bg-cokelat text-krem py-4 text-center border-t border-emas/30">
+        <p class="text-xs sm:text-sm font-semibold tracking-wide">@septiantikayoma2027</p>
+    </footer>
+
+    <!-- MODAL PENGATURAN GOOGLE SHEET (Untuk Guru) -->
+    <div id="sheetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-krem-light rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-emas/50 space-y-4">
+            <div class="flex items-center justify-between border-b border-emas/30 pb-3">
+                <h3 class="font-serif text-xl font-bold text-terakota">Pengaturan Google Sheet (Guru)</h3>
+                <button id="btnCloseSheetModal" type="button" class="w-8 h-8 rounded-full bg-krem-dark font-bold text-cokelat hover:bg-red-100 hover:text-red-600">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-cokelat-muted">
+                Tempelkan URL Web App dari <strong>Google Apps Script</strong> agar hasil <strong>Kuis Individu</strong> dan <strong>Apresiasi &amp; Refleksi</strong> otomatis masuk ke Google Sheet Anda.
+            </p>
+
+            <div>
+                <label class="block text-xs font-bold text-cokelat mb-1">URL Web App Google Apps Script:</label>
+                <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
+                    class="w-full p-3 rounded-xl border border-emas/50 bg-white text-sm outline-none focus:ring-2 focus:ring-sage">
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <button id="btnSaveSheetUrl" type="button" class="px-5 py-2.5 rounded-xl bg-sage text-white font-bold text-sm hover:bg-sage-dark transition">
+                    Simpan URL
+                </button>
+                <span id="sheetUrlStatus" class="text-xs font-semibold self-center text-sage"></span>
+            </div>
+
+            <!-- Contoh Kode Apps Script Siap Salin -->
+            <div class="pt-2 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-cokelat">Contoh Kode Google Apps Script (Siap Salin):</span>
+                    <button id="btnCopyGasCode" type="button" class="text-xs font-bold px-3 py-1 rounded-lg bg-emas/20 text-cokelat hover:bg-emas/30">Salin Kode</button>
+                </div>
+                <pre id="gasCodeBlock" class="p-3 rounded-xl bg-cokelat text-krem text-[11px] overflow-x-auto leading-relaxed">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  
+  if (data.type === 'kuis') {
+    var sheet = ss.getSheetByName('Kuis') || ss.insertSheet('Kuis');
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Waktu', 'Nama', 'Presensi', 'Kelas', 'Skor', 'Jawaban']);
+    }
+    sheet.appendRow([new Date(), data.nama, data.presensi, data.kelas, data.skor, data.jawaban]);
+  } else if (data.type === 'apresiasi') {
+    var sheet2 = ss.getSheetByName('Apresiasi') || ss.insertSheet('Apresiasi');
+    if (sheet2.getLastRow() === 0) {
+      sheet2.appendRow(['Waktu', 'Kelompok', 'Kelas', 'Judul Karya', 'Kreativitas', 'Kerapian', 'Media', 'Makna', 'Komentar', 'Refleksi']);
+    }
+    sheet2.appendRow([new Date(), data.kelompok, data.kelas, data.judul, data.kreativitas, data.kerapian, data.media, data.makna, data.komentar, data.refleksi]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. AUDIO GAMELAN (Web Audio API - Pentatonis Slendro/Pelog)
+           ========================================================= */
+        let audioCtx = null;
+        let audioEnabled = true;
+
+        function playGamelanChime() {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                // Frekuensi pentatonis bernuansa slendro gamelan lembut
+                const notes = [261.63, 293.66, 349.23, 392.00, 440.00, 523.25];
+                const pick = [notes[0], notes[2], notes[4]];
+                const now = audioCtx.currentTime;
+
+                pick.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.75);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.8);
+                });
+            } catch (e) {
+                // Abaikan jika browser memblokir autoplay sebelum interaksi
+            }
+        }
+
+        document.getElementById('btnToggleAudio').addEventListener('click', () => {
+            audioEnabled = !audioEnabled;
+            document.getElementById('audioIcon').textContent = audioEnabled ? '🔊' : '🔇';
+            document.getElementById('audioLabel').textContent = audioEnabled ? 'Suara: ON' : 'Suara: OFF';
+            if (audioEnabled) playGamelanChime();
+        });
+
+        /* =========================================================
+           2. NAVIGASI TAB
+           ========================================================= */
+        function switchTab(tabId) {
+            playGamelanChime();
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabId === 'kanvas') {
+                setTimeout(resizeCanvas, 80);
+            }
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        /* =========================================================
+           3. DATA PETA 11 TUJUAN PEMBELAJARAN
+           ========================================================= */
+        const tpData = [
+            { num: 1, text: 'Memahami sejarah ragam hias tradisional Nusantara', tab: 'ragam-hias' },
+            { num: 2, text: 'Mengidentifikasi ragam hias tradisional sebagai budaya Indonesia', tab: 'ragam-hias' },
+            { num: 3, text: 'Mengidentifikasi motif-motif ragam hias tradisional Indonesia', tab: 'ragam-hias' },
+            { num: 4, text: 'Mengapresiasi motif ragam hias sebagai warisan budaya bangsa', tab: 'ragam-hias' },
+            { num: 5, text: 'Menganalisis sejarah seni rupa Indonesia modern', tab: 'seni-modern' },
+            { num: 6, text: 'Menyebutkan tokoh-tokoh seni rupa modern', tab: 'seni-modern' },
+            { num: 7, text: 'Menganalisis proses tahapan penciptaan karya seni rupa', tab: 'tahapan' },
+            { num: 8, text: 'Menganalisis perbedaan karya 2 seniman Indonesia', tab: 'seni-modern' },
+            { num: 9, text: 'Mengidentifikasi karya seniman di Indonesia', tab: 'seni-modern' },
+            { num: 10, text: 'Memberikan penilaian objektif terhadap karya orang lain', tab: 'apresiasi' },
+            { num: 11, text: 'Melakukan refleksi atas karya sendiri atau orang lain', tab: 'apresiasi' }
+        ];
+
+        const tpContainer = document.getElementById('tpListContainer');
+        tpData.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-left p-3.5 rounded-2xl bg-krem border border-emas/30 hover:border-terakota hover:bg-white transition flex items-start gap-3';
+            btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg bg-terakota text-white text-xs font-bold flex items-center justify-center">${item.num}</span>
+                             <span class="text-xs sm:text-sm font-medium text-cokelat leading-snug">${item.text}</span>`;
+            btn.addEventListener('click', () => switchTab(item.tab));
+            tpContainer.appendChild(btn);
+        });
+
+        /* =========================================================
+           4. DATA TOKOH SENI RUPA MODERN & BANDINGKAN 2 KARYA
+           ========================================================= */
+        const artists = [
+            {
+                id: 'raden-saleh',
+                name: 'Raden Saleh',
+                era: 'Perintis (Abad 19)',
+                karya: 'Penangkapan Pangeran Diponegoro',
+                tema: 'Sejarah, perjuangan, dan drama alam',
+                teknik: 'Cat minyak di kanvas, sapuan halus, realistis dan dramatis (pencahayaan kuat)',
+                suasana: 'Tegang, heroik, dan penuh kewibawaan',
+                pesan: 'Menunjukkan keberanian dan harga diri bangsa Indonesia.'
+            },
+            {
+                id: 'affandi',
+                name: 'Affandi',
+                era: 'Ekspresionisme',
+                karya: 'Potret Diri & Matahari',
+                tema: 'Kehidupan rakyat, potret diri, dan alam',
+                teknik: 'Ekspresif—memencet cat langsung dari tube lalu meratakannya dengan jari/tangan',
+                suasana: 'Hangat, berenergi, dan penuh perasaan',
+                pesan: 'Kejujuran emosi dan kedekatan dengan kehidupan sehari-hari.'
+            },
+            {
+                id: 'basoeki-abdullah',
+                name: 'Basoeki Abdullah',
+                era: 'Realisme / Mooi Indie',
+                karya: 'Pemandangan Alam Nusantara',
+                tema: 'Keindahan alam Indonesia dan potret tokoh',
+                teknik: 'Cat minyak realistis, warna cerah lembut, detail sangat rapi dan indah',
+                suasana: 'Damai, sejuk, dan memesona',
+                pesan: 'Mengajak kita bersyukur atas keindahan alam tanah air.'
+            },
+            {
+                id: 'sudjojono',
+                name: 'S. Sudjojono',
+                era: 'Bapak Seni Rupa Modern',
+                karya: 'Di Depan Kelambu Terbuka',
+                tema: 'Realitas kehidupan rakyat dan semangat kemerdekaan',
+                teknik: 'Sapuan kuas tegas, apa adanya (tidak dibuat-buat agar terlihat cantik saja)',
+                suasana: 'Jujur, kuat, dan menyentuh hati',
+                pesan: 'Seni harus mencerminkan kenyataan dan "jiwa tampak" masyarakat.'
+            }
+        ];
+
+        const artistCardsContainer = document.getElementById('artistCardsContainer');
+        const selA = document.getElementById('compareSelectA');
+        const selB = document.getElementById('compareSelectB');
+
+        artists.forEach(a => {
+            const card = document.createElement('div');
+            card.className = 'bg-krem-light border border-emas/30 rounded-2xl p-5 shadow-sm flex flex-col gap-2';
+            card.innerHTML = `
+                <span class="self-start text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emas/20 text-emas-dark">${a.era}</span>
+                <h4 class="font-serif text-xl font-bold text-terakota">${a.name}</h4>
+                <p class="text-xs font-semibold text-cokelat">Contoh Karya: <em>${a.karya}</em></p>
+                <p class="text-xs text-cokelat-muted leading-relaxed">${a.teknik}</p>
+            `;
+            artistCardsContainer.appendChild(card);
+
+            selA.add(new Option(a.name, a.id));
+            selB.add(new Option(a.name, a.id));
+        });
+        selA.value = 'raden-saleh';
+        selB.value = 'affandi';
+
+        function renderComparison() {
+            const a = artists.find(x => x.id === selA.value);
+            const b = artists.find(x => x.id === selB.value);
+            const container = document.getElementById('compareResultContainer');
+            container.innerHTML = [a, b].map(item => `
+                <div class="p-5 rounded-2xl bg-krem border border-emas/40 space-y-2.5">
+                    <h4 class="font-serif text-xl font-bold text-terakota">${item.name}</h4>
+                    <p class="text-xs font-bold text-sage uppercase">Karya: ${item.karya}</p>
+                    <div class="text-xs sm:text-sm space-y-1.5 text-cokelat">
+                        <p><strong>Tema:</strong> ${item.tema}</p>
+                        <p><strong>Teknik:</strong> ${item.teknik}</p>
+                        <p><strong>Suasana:</strong> ${item.suasana}</p>
+                        <p><strong>Pesan:</strong> ${item.pesan}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        selA.addEventListener('change', renderComparison);
+        selB.addEventListener('change', renderComparison);
+        renderComparison();
+
+        /* =========================================================
+           5. DATA 6 TAHAPAN PENCIPTAAN KARYA (TP 7)
+           ========================================================= */
+        const stages = [
+            { num: 1, title: 'Eksplorasi / Cari Ide', icon: '💡', desc: 'Amati alam sekitar, buku, atau internet untuk mencari inspirasi motif ragam hias Nusantara yang ingin dibuat.', tip: 'Tips SMP: Coba foto daun atau bunga di halaman sekolah sebagai ide awal!' },
+            { num: 2, title: 'Membuat Sketsa', icon: '✏️', desc: 'Gambarkan rancangan kasar motif di kertas menggunakan pensil tipis agar mudah dihapus dan diperbaiki.', tip: 'Tips SMP: Gunakan garis bantu lipat atau kotak agar motif seimbang kiri dan kanan.' },
+            { num: 3, title: 'Pilih Media & Alat', icon: '🧰', desc: 'Tentukan apakah karyamu akan dibuat di kertas gambar, kain, kayu, atau tanah liat, lalu siapkan alatnya.', tip: 'Tips SMP: Sesuaikan pensil warna, spidol, atau cat poster dengan bahan yang dipakai.' },
+            { num: 4, title: 'Proses Berkarya', icon: '🎨', desc: 'Tebalkan garis motif dan beri warna secara bertahap dengan sabar dan rapi.', tip: 'Tips SMP: Mulailah mewarnai dari warna muda terlebih dahulu baru ke warna gelap.' },
+            { num: 5, title: 'Penyelesaian (Finishing)', icon: '✨', desc: 'Periksa kembali bagian yang kurang rapi, hapus sisa pensil, dan tambahkan aksen garis tepi agar menarik.', tip: 'Tips SMP: Karya yang bersih dan rapi akan terlihat jauh lebih indah saat dipajang!' },
+            { num: 6, title: 'Pameran & Apresiasi', icon: '👏', desc: 'Pajang hasil karyamu bersama kelompok, lalu saling memberi komentar positif dan saran yang membangun.', tip: 'Tips SMP: Jangan malu bercerita tentang makna motif buatanmu!' }
+        ];
+
+        const stagesBtnContainer = document.getElementById('stagesButtonsContainer');
+        function selectStage(index) {
+            const s = stages[index];
+            document.querySelectorAll('.stage-btn').forEach((b, i) => {
+                b.className = 'stage-btn p-3 rounded-2xl border text-center transition font-bold text-xs sm:text-sm ' +
+                    (i === index ? 'bg-terakota text-white border-terakota shadow-md' : 'bg-white text-cokelat border-emas/40 hover:bg-krem');
+            });
+            document.getElementById('stageDetailCard').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-terakota/15 flex items-center justify-center text-3xl shrink-0">${s.icon}</div>
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-terakota uppercase">Tahap ${s.num} dari 6</span>
+                        <h3 class="font-serif text-2xl font-bold text-cokelat">${s.title}</h3>
+                        <p class="text-sm sm:text-base text-cokelat-muted">${s.desc}</p>
+                        <div class="inline-block px-3 py-2 rounded-xl bg-sage/15 text-sage text-xs sm:text-sm font-semibold">${s.tip}</div>
+                    </div>
+                </div>
+            `;
+        }
+        stages.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'stage-btn';
+            btn.innerHTML = `<div class="text-xl mb-1">${s.icon}</div><div>${s.num}. ${s.title.split(' ')[0]}</div>`;
+            btn.addEventListener('click', () => { playGamelanChime(); selectStage(i); });
+            stagesBtnContainer.appendChild(btn);
+        });
+        selectStage(0);
+
+        /* =========================================================
+           6. KANVAS DIGITAL (Simetri + Touch/PID Ready)
+           ========================================================= */
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let currentColor = '#9E4B32';
+        let isEraser = false;
+        let lastX = 0, lastY = 0;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const prevData = canvas.toDataURL();
+            canvas.width = rect.width;
+            canvas.height = 440;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0);
+            if (prevData.length > 100) img.src = prevData;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function drawLine(x1, y1, x2, y2) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = isEraser ? '#FFFFFF' : currentColor;
+            ctx.lineWidth = parseInt(document.getElementById('brushSize').value, 10);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+        }
+
+        function handleStart(e) {
+            e.preventDefault();
+            isDrawing = true;
+            const pos = getPos(e);
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function handleMove(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            const mode = document.getElementById('symmetryMode').value;
+            const w = canvas.width;
+            const h = canvas.height;
+
+            drawLine(lastX, lastY, pos.x, pos.y);
+            if (mode === 'vertical' || mode === 'quad') {
+                drawLine(w - lastX, lastY, w - pos.x, pos.y);
+            }
+            if (mode === 'horizontal' || mode === 'quad') {
+                drawLine(lastX, h - lastY, pos.x, h - pos.y);
+            }
+            if (mode === 'quad') {
+                drawLine(w - lastX, h - lastY, w - pos.x, h - pos.y);
+            }
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function handleEnd() { isDrawing = false; }
+
+        canvas.addEventListener('mousedown', handleStart);
+        canvas.addEventListener('mousemove', handleMove);
+        canvas.addEventListener('mouseup', handleEnd);
+        canvas.addEventListener('mouseleave', handleEnd);
+        canvas.addEventListener('touchstart', handleStart, { passive: false });
+        canvas.addEventListener('touchmove', handleMove, { passive: false });
+        canvas.addEventListener('touchend', handleEnd);
+
+        document.querySelectorAll('.color-swatch').forEach(btn => {
+            btn.addEventListener('click', () => {
+                isEraser = false;
+                currentColor = btn.dataset.color;
+                document.getElementById('customColorPicker').value = currentColor;
+                document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('ring-2', 'ring-terakota'));
+                btn.classList.add('ring-2', 'ring-terakota');
+            });
+        });
+        document.getElementById('customColorPicker').addEventListener('input', (e) => {
+            isEraser = false;
+            currentColor = e.target.value;
+        });
+        document.getElementById('brushSize').addEventListener('input', (e) => {
+            document.getElementById('brushSizeVal').textContent = e.target.value;
+        });
+        document.getElementById('btnEraser').addEventListener('click', () => {
+            isEraser = !isEraser;
+            document.getElementById('btnEraser').classList.toggle('bg-terakota', isEraser);
+            document.getElementById('btnEraser').classList.toggle('text-white', isEraser);
+        });
+        document.getElementById('btnClearCanvas').addEventListener('click', () => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        });
+        document.getElementById('btnDownloadCanvas').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'motif-ragam-hias.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        });
+
+        /* =========================================================
+           7. INTEGRASI GOOGLE SHEET & MODAL GURU
+           ========================================================= */
+        const SHEET_STORAGE_KEY = 'ragamHias_sheetUrl';
+        function getSheetUrl() {
+            return localStorage.getItem(SHEET_STORAGE_KEY) || '';
+        }
+
+        const sheetModal = document.getElementById('sheetModal');
+        document.getElementById('btnOpenSheetModal').addEventListener('click', () => {
+            document.getElementById('sheetUrlInput').value = getSheetUrl();
+            sheetModal.classList.remove('hidden');
+        });
+        document.getElementById('btnCloseSheetModal').addEventListener('click', () => sheetModal.classList.add('hidden'));
+        document.getElementById('btnSaveSheetUrl').addEventListener('click', () => {
+            const url = document.getElementById('sheetUrlInput').value.trim();
+            localStorage.setItem(SHEET_STORAGE_KEY, url);
+            document.getElementById('sheetUrlStatus').textContent = url ? '✅ URL berhasil disimpan!' : 'URL dikosongkan (mode lokal).';
+        });
+        document.getElementById('btnCopyGasCode').addEventListener('click', () => {
+            const text = document.getElementById('gasCodeBlock').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            document.getElementById('btnCopyGasCode').textContent = 'Tersalin!';
+            setTimeout(() => document.getElementById('btnCopyGasCode').textContent = 'Salin Kode', 2000);
+        });
+
+        async function sendToGoogleSheet(payload) {
+            const url = getSheetUrl();
+            if (!url) return { ok: false, reason: 'no-url' };
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                return { ok: true };
+            } catch (e) {
+                return { ok: false, reason: 'error' };
+            }
+        }
+
+        /* =========================================================
+           8. FORM APRESIASI & REFLEKSI KELOMPOK (TP 10 & 11)
+           ========================================================= */
+        const localApresiasiList = [];
+        document.getElementById('apresiasiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                type: 'apresiasi',
+                kelompok: document.getElementById('aprKelompok').value.trim(),
+                kelas: document.getElementById('aprKelas').value,
+                judul: document.getElementById('aprJudulKarya').value.trim(),
+                kreativitas: document.getElementById('skorKreativitas').value,
+                kerapian: document.getElementById('skorKerapian').value,
+                media: document.getElementById('skorMedia').value,
+                makna: document.getElementById('skorMakna').value,
+                komentar: document.getElementById('aprKomentar').value.trim(),
+                refleksi: document.getElementById('aprRefleksi').value.trim()
+            };
+
+            const statusEl = document.getElementById('apresiasiStatus');
+            statusEl.textContent = 'Mengirim...';
+            const res = await sendToGoogleSheet(payload);
+
+            localApresiasiList.unshift(payload);
+            const hist = document.getElementById('apresiasiHistory');
+            hist.innerHTML = localApresiasiList.map(item => `
+                <div class="p-3 rounded-xl bg-white border border-emas/30">
+                    <div class="font-bold text-terakota">${item.kelompok} (${item.kelas}) &mdash; ${item.judul}</div>
+                    <div class="text-xs text-cokelat-muted">Skor: Kreativitas ${item.kreativitas}, Kerapian ${item.kerapian}, Media ${item.media}, Makna ${item.makna}</div>
+                </div>
+            `).join('');
+
+            if (res.ok) {
+                statusEl.className = 'text-sm font-bold text-sage';
+                statusEl.textContent = '✅ Berhasil dikirim ke Google Sheet guru!';
+            } else {
+                statusEl.className = 'text-sm font-bold text-emas-dark';
+                statusEl.textContent = 'ℹ️ Tersimpan lokal di layar (URL Google Sheet belum disetting guru).';
+            }
+            document.getElementById('apresiasiForm').reset();
+        });
+
+        /* =========================================================
+           9. KUIS INDIVIDU (10 SOAL MENCANGKUP TP 1 - 11)
+           ========================================================= */
+        const presensiSelect = document.getElementById('quizPresensi');
+        for (let i = 1; i <= 32; i++) {
+            presensiSelect.add(new Option(`No. ${i}`, i));
+        }
+
+        const quizQuestions = [
+            { q: 'Pola hiasan yang dibuat untuk memperindah suatu benda, kain, atau bangunan disebut...', opts: ['Ragam hias', 'Sketsa dasar', 'Lukisan potret', 'Perspektif'], ans: 0 },
+            { q: 'Contoh motif ragam hias yang terinspirasi dari bentuk tumbuhan (daun dan bunga) adalah motif...', opts: ['Fauna', 'Flora', 'Geometris', 'Figuratif'], ans: 1 },
+            { q: 'Motif batik Kawung yang tersusun dari lingkaran berulang yang rapi termasuk jenis motif...', opts: ['Figuratif', 'Fauna', 'Geometris', 'Abstrak'], ans: 2 },
+            { q: 'Sikap yang tepat sebagai pelajar SMP dalam melestarikan ragam hias Nusantara adalah...', opts: ['Merasa malu memakai batik', 'Hanya menyukai budaya luar', 'Bangga mengenal dan memakainya', 'Menganggapnya kuno'], ans: 2 },
+            { q: 'Siapakah tokoh yang dikenal sebagai perintis seni rupa modern Indonesia pada abad ke-19?', opts: ['Raden Saleh', 'Affandi', 'S. Sudjojono', 'Basoeki Abdullah'], ans: 0 },
+            { q: 'Seniman Indonesia yang terkenal dengan ciri khas memencet cat langsung dari tube lalu meratakannya dengan jari adalah...', opts: ['Basoeki Abdullah', 'Affandi', 'Raden Saleh', 'Widayat'], ans: 1 },
+            { q: 'Tahap paling awal sebelum membuat sketsa pada penciptaan karya seni rupa adalah...', opts: ['Pameran karya', 'Finishing', 'Eksplorasi / mencari ide', 'Mewarnai'], ans: 2 },
+            { q: 'Perbedaan utama karya Basoeki Abdullah dan Affandi terletak pada...', opts: ['Keduanya hanya membuat patung', 'Basoeki realistis rapi, Affandi ekspresif berenergi', 'Keduanya tidak memakai warna', 'Basoeki melukis dengan arang saja'], ans: 1 },
+            { q: 'Saat memberikan penilaian objektif terhadap karya teman (TP 10), kita sebaiknya...', opts: ['Mengejek bagian yang kurang rapi', 'Menilai jujur, sopan, dan memberi saran membangun', 'Asal memberi nilai rendah', 'Tidak mau melihat karyanya'], ans: 1 },
+            { q: 'Tujuan melakukan refleksi atas karya sendiri atau kelompok adalah...', opts: ['Mengetahui hal yang sudah baik dan yang perlu diperbaiki', 'Membandingkan siapa yang paling hebat', 'Membuang karya yang lama', 'Meniru karya orang lain sepenuhnya'], ans: 0 }
+        ];
+
+        let qIdx = 0;
+        let qAnswers = new Array(quizQuestions.length).fill(null);
+        let qStudent = {};
+
+        document.getElementById('btnStartQuiz').addEventListener('click', () => {
+            const nama = document.getElementById('quizNama').value.trim();
+            const presensi = document.getElementById('quizPresensi').value;
+            const kelas = document.getElementById('quizKelas').value;
+            const err = document.getElementById('quizIntroError');
+            if (!nama || !presensi || !kelas) {
+                err.textContent = 'Mohon lengkapi Nama Lengkap, Nomor Presensi (1–32), dan Kelas (8A–8E) terlebih dahulu.';
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+            qStudent = { nama, presensi, kelas };
+            qIdx = 0;
+            qAnswers.fill(null);
+            document.getElementById('quizIntroScreen').classList.add('hidden');
+            document.getElementById('quizPlayScreen').classList.remove('hidden');
+            document.getElementById('quizStudentBadge').textContent = `${nama} • No. ${presensi} • ${kelas}`;
+            renderQuestion();
+        });
+
+        function renderQuestion() {
+            const q = quizQuestions[qIdx];
+            document.getElementById('quizProgressText').textContent = `Soal ${qIdx + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quizProgressBar').style.width = `${((qIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quizQuestionText').textContent = q.q;
+
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = q.opts.map((opt, idx) => `
+                <button type="button" onclick="selectOption(${idx})"
+                    class="w-full text-left p-4 rounded-2xl border-2 font-semibold text-sm sm:text-base transition ${
+                        qAnswers[qIdx] === idx ? 'bg-terakota text-white border-terakota shadow-md' : 'bg-white text-cokelat border-emas/30 hover:border-terakota'
+                    }">
+                    ${String.fromCharCode(65 + idx)}. ${opt}
+                </button>
+            `).join('');
+
+            document.getElementById('btnPrevQuestion').style.visibility = qIdx === 0 ? 'hidden' : 'visible';
+            document.getElementById('btnNextQuestion').textContent = qIdx === quizQuestions.length - 1 ? 'Selesai & Kirim ✅' : 'Selanjutnya →';
+        }
+
+        window.selectOption = function(idx) {
+            qAnswers[qIdx] = idx;
+            renderQuestion();
+        };
+
+        document.getElementById('btnPrevQuestion').addEventListener('click', () => {
+            if (qIdx > 0) { qIdx--; renderQuestion(); }
+        });
+
+        document.getElementById('btnNextQuestion').addEventListener('click', async () => {
+            if (qIdx < quizQuestions.length - 1) {
+                qIdx++;
+                renderQuestion();
+            } else {
+                let correct = 0;
+                quizQuestions.forEach((q, i) => { if (qAnswers[i] === q.ans) correct++; });
+                const score = correct * 10;
+
+                document.getElementById('quizPlayScreen').classList.add('hidden');
+                document.getElementById('quizResultScreen').classList.remove('hidden');
+                document.getElementById('quizScoreCircle').textContent = score;
+                document.getElementById('quizResultSummary').textContent = `${qStudent.nama} (No. ${qStudent.presensi}, Kelas ${qStudent.kelas}) menjawab benar ${correct} dari ${quizQuestions.length} soal.`;
+
+                const statusBox = document.getElementById('quizSheetStatus');
+                statusBox.className = 'p-4 rounded-2xl text-sm font-semibold max-w-md mx-auto bg-krem';
+                statusBox.textContent = 'Mengirim hasil ke Google Sheet guru...';
+
+                const res = await sendToGoogleSheet({
+                    type: 'kuis',
+                    nama: qStudent.nama,
+                    presensi: qStudent.presensi,
+                    kelas: qStudent.kelas,
+                    skor: score,
+                    jawaban: qAnswers.map(a => a === null ? '-' : String.fromCharCode(65 + a)).join(', ')
+                });
+
+                if (res.ok) {
+                    statusBox.className = 'p-4 rounded-2xl text-sm font-bold max-w-md mx-auto bg-sage/15 text-sage border border-sage/30';
+                    statusBox.textContent = '✅ Nilai berhasil terkirim ke Google Sheet guru!';
+                } else {
+                    statusBox.className = 'p-4 rounded-2xl text-sm font-bold max-w-md mx-auto bg-emas/20 text-cokelat border border-emas/40';
+                    statusBox.textContent = 'ℹ️ Nilai tampil di layar (URL Google Sheet belum disetting guru).';
+                }
+            }
+        });
+
+        document.getElementById('btnRetryQuiz').addEventListener('click', () => {
+            document.getElementById('quizResultScreen').classList.add('hidden');
+            document.getElementById('quizIntroScreen').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
